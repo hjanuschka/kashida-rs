@@ -1,0 +1,13 @@
+[package]
+name = "kashida-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Kashida insertion-point selection for Arabic justification, using the classic IE/Word connection-priority scheme."
+repository = "https://github.com/hjanuschka/kashida-rs"
+license = "MIT OR Apache-2.0"
+keywords = ["arabic", "kashida", "tatweel", "justification", "rtl"]
+categories = ["text-processing", "internationalization"]
+exclude = [".github"]
+
+[dependencies]
