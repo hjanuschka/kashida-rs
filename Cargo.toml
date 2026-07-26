@@ -1,6 +1,6 @@
 [package]
 name = "kashida-rs"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.80"
 description = "Kashida insertion-point selection for Arabic justification, using the classic IE/Word connection-priority scheme."

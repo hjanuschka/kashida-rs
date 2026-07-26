@@ -27,7 +27,9 @@
 //! 4. before final alef, tah, lam, kaf, gaf,
 //! 5. before a *medial* beh-shaped letter followed by reh/yeh,
 //! 6. before final waw, ain, qaf, feh,
-//! 7. before the final form of any other connecting letter.
+//! 7. before the final form of any other connecting letter,
+//! 8. as a last resort, before a medial letter (a word whose joins all
+//!    precede medial letters still elongates).
 //!
 //! Letter classes are Unicode joining groups, so Persian/Urdu/Sindhi
 //! derivatives classify with their base letter. Joins inside the lam-alef
@@ -113,8 +115,8 @@ pub struct Join {
     pub index: usize,
     /// Char index of the letter preceding the join.
     pub prev_index: usize,
-    /// Priority (1 = best, 7 = weakest), or `None` when the join is not an
-    /// eligible elongation point (e.g. before a medial letter).
+    /// Priority (1 = best, 8 = last resort), or `None` when the join is not
+    /// an eligible elongation point.
     pub priority: Option<u8>,
 }
 
@@ -223,8 +225,13 @@ fn join_priority(chars: &[char], join: &Join) -> u8 {
     if matches!(joining_group(prev), Seen | Sad) {
         return 2;
     }
+    // The tabled rules below rank joins before a letter's final form. A join
+    // before a medial letter is the last resort (8): DirectWrite and Internet
+    // Explorer still elongate a word whose only joins precede medial letters
+    // (hilal-like words, where the one free join sits before the lam of a
+    // lam-alef ligature) rather than leaving it unstretched.
     if !ends_connected_sequence(chars, join.index) {
-        return NO_PRIORITY;
+        return 8;
     }
     match joining_group(next) {
         TehMarbuta | Heh | Dal => 3,
@@ -364,8 +371,14 @@ mod tests {
     }
 
     #[test]
+    fn medial_join_is_last_resort() {
+        // DirectWrite-verified: hilal's only free join precedes the medial
+        // lam of its lam-alef ligature, and the word still elongates there.
+        expect("هلال", Some(1));
+    }
+
+    #[test]
     fn ligatures_are_protected() {
-        expect("هلال", None); // hilal: lam-alef + medial lam only
         expect("الله", None); // Allah: lam-lam-heh ligature
         let a = analyze_word("الله");
         assert_eq!(a.excluded.len(), 2);

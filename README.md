@@ -39,7 +39,9 @@ picked by priority (lower wins, ties go to the end of the word):
 4. before final alef, tah, lam, kaf, gaf,
 5. before a *medial* beh-shaped letter followed by reh/yeh,
 6. before final waw, ain, qaf, feh,
-7. before the final form of any other connecting letter.
+7. before the final form of any other connecting letter,
+8. as a last resort, before a medial letter -- a word whose joins all
+   precede medial letters still elongates (DirectWrite-verified).
 
 Letter classes are Unicode joining groups (embedded table generated from ICU),
 so Persian/Urdu/Sindhi derivatives classify with their base letters. Combining
